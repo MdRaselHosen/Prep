@@ -1,0 +1,13 @@
+body{
+    background-color: aliceblue;
+}
+h1,h3{
+    color: black;
+}
+.bg-section {
+    background-image: url('../images/study.jpeg'); /* Adjust path based on folder structure */
+    background-size: cover;          /* Ensures the image covers the entire section */
+    background-position: center;
+    background-repeat: no-repeat; /* Centers the image */ /* Prevents tiling of the image */
+    height: 100%;                    /* Ensures height is applied correctly */
+}

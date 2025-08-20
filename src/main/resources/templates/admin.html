@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Prep</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.0/jquery.min.js"></script>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+    <div class="container">
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto">
+                <li>
+                    <a class="navbar-brand fw-bold text-primary" href="/index">
+                        Prep.
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" aria-current="page" href="/index">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/courses">Courses</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="/about">About Us</a>
+                </li>
+                <li class="nav-item">
+                    <a class="btn btn-outline-success btn-sm" href="/login">Login</a>
+                </li>
+            </ul>
+        </div>
+    </div>
+</nav>
+<!-- Sidebar -->
+<br>
+<br>
+<div class="d-flex" id="wrapper">
+    <!-- Sidebar -->
+    <div class="bg-dark text-white" id="sidebar-wrapper" style="min-width: 250px;">
+        <div class="sidebar-heading py-4 text-center fw-bold text-uppercase border-bottom">
+            <i class="fas fa-chalkboard"></i> Admin Dashboard
+        </div>
+        <div class="list-group list-group-flush">
+            <a href="#dashboard" class="list-group-item list-group-item-action bg-dark text-white">
+                <i class="fas fa-tachometer-alt me-2"></i> Dashboard
+            </a>
+            <a href="#courses" class="list-group-item list-group-item-action bg-dark text-white">
+                <i class="fas fa-book me-2"></i> Manage Courses
+            </a>
+            <a href="#instructors" class="list-group-item list-group-item-action bg-dark text-white">
+                <i class="fas fa-user-tie me-2"></i> Manage Instructors
+            </a>
+            <a href="#students" class="list-group-item list-group-item-action bg-dark text-white">
+                <i class="fas fa-users me-2"></i> Manage Students
+            </a>
+            <a href="#reports" class="list-group-item list-group-item-action bg-dark text-white">
+                <i class="fas fa-chart-line me-2"></i> Reports
+            </a>
+            <a href="#settings" class="list-group-item list-group-item-action bg-dark text-white">
+                <i class="fas fa-cogs me-2"></i> Settings
+            </a>
+            <a href="#logout" class="list-group-item list-group-item-action bg-dark text-white">
+                <i class="fas fa-sign-out-alt me-2"></i> Logout
+            </a>
+            <a href="admin/addAdmin" class="list-group-item list-group-item-action bg-dark text-white">
+                <i class="fas fa-sign-out-alt me-2"></i> Add Teacher/Admin
+            </a>
+        </div>
+    </div>
+
+    <!-- Page Content -->
+    <div id="page-content-wrapper" class="w-100">
+        <!-- Top Navbar -->
+        <nav class="navbar navbar-expand-lg navbar-light bg-light border-bottom">
+            <div class="container-fluid">
+                <button class="btn btn-dark" id="menu-toggle"><i class="fas fa-bars"></i></button>
+                <h5 class="ms-3">Admin Dashboard</h5>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <div class="container-fluid px-4 mt-4">
+            <div class="row g-4">
+                <!-- Dashboard Cards -->
+                <div class="col-md-3">
+                    <div class="card text-white bg-primary mb-3">
+                        <div class="card-body">
+                            <h5 class="card-title">Courses</h5>
+                            <p class="card-text">Manage all courses</p>
+                            <a href="#courses" class="btn btn-light">View</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card text-white bg-success mb-3">
+                        <div class="card-body">
+                            <h5 class="card-title">Instructors</h5>
+                            <p class="card-text">Manage instructors</p>
+                            <a href="#instructors" class="btn btn-light">View</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card text-white bg-warning mb-3">
+                        <div class="card-body">
+                            <h5 class="card-title">Students</h5>
+                            <p class="card-text">Manage students</p>
+                            <a href="#students" class="btn btn-light">View</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card text-white bg-danger mb-3">
+                        <div class="card-body">
+                            <h5 class="card-title">Reports</h5>
+                            <p class="card-text">View analytics</p>
+                            <a href="#reports" class="btn btn-light">View</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Content Section -->
+            <div id="dashboard">
+                <h3 class="mt-4">Welcome to the Admin Dashboard</h3>
+                <p>Use the menu to navigate and manage the system.</p>
+            </div>
+        </div>
+    </div>
+</div>
+<div id="graphs" class="mt-5">
+    <h4 class="mb-4">Course Analytics</h4>
+    <div class="card">
+        <div class="card-body">
+            <canvas id="analyticsChart" height="100"></canvas>
+        </div>
+    </div>
+</div>
+<div id="reviews" class="mt-5">
+    <h4 class="mb-4">Student Reviews</h4>
+    <div class="card">
+        <div class="card-body">
+            <div class="list-group">
+                <div class="list-group-item">
+                    <strong>John Doe</strong>: "Great platform, really helpful courses!"
+                </div>
+                <div class="list-group-item">
+                    <strong>Jane Smith</strong>: "The instructors are amazing and the content is well-organized."
+                </div>
+                <div class="list-group-item">
+                    <strong>Emily Brown</strong>: "I love the interactive content. Highly recommend!"
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+<!-- Toggle Sidebar Script -->
+<script>
+    const toggleButton = document.getElementById("menu-toggle");
+    const wrapper = document.getElementById("wrapper");
+
+    toggleButton.addEventListener("click", () => {
+        wrapper.classList.toggle("toggled");
+    });
+</script>
+
+<style>
+    #wrapper.toggled #sidebar-wrapper {
+        margin-left: -250px;
+    }
+    #sidebar-wrapper {
+        transition: all 0.3s;
+    }
+</style>
+
+
+
+
+<footer class="bg-dark text-light py-4">
+    <div class="container">
+        <div class="row">
+            <!-- About Section -->
+            <div class="col-md-4 mb-3">
+                <h5>About Us</h5>
+                <p>Preparation.com is dedicated to helping you learn new skills, test your knowledge, and advance your career. Join us today and unlock your potential!</p>
+            </div>
+            <!-- Links Section -->
+            <div class="col-md-4 mb-3">
+                <h5>Quick Links</h5>
+                <ul class="list-unstyled">
+                    <li><a href="#" class="text-light text-decoration-none">Home</a></li>
+                    <li><a href="#" class="text-light text-decoration-none">Courses</a></li>
+                    <li><a href="#" class="text-light text-decoration-none">About</a></li>
+                    <li><a href="#" class="text-light text-decoration-none">Contact</a></li>
+                </ul>
+            </div>
+            <!-- Contact Section -->
+            <div class="col-md-4 mb-3">
+                <h5>Contact Us</h5>
+                <p>Email: support@preparation.com</p>
+                <p>Phone: +880 1829114967</p>
+                <p>Address: 7-B-5 New market city complex,New market, Dhaka</p>
+            </div>
+        </div>
+        <hr class="border-light">
+        <div class="text-center">
+            <p class="mb-0">&copy; 2025 Preparation.com. All rights reserved.</p>
+        </div>
+    </div>
+</footer>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.min.js" integrity="sha384-0pUGZvbkm6XF6gxjEnlmuGrJXVbNuzT9qBBavbLwCsOGabYfZo0T0to5eqruptLy" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+<script src="/js/app.js"></script>
+</body>
+</html>
